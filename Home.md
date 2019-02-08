@@ -1,8 +1,8 @@
-Welcome to the Spring-Boot-SSE Test Automation wiki!
+Welcome to the Spring-Boot-SSE Test Automation 
 ===
 
 ## Overview
-In this project we have 3 modules, 
+This is a multi module gradle project which has below 3 modules, 
 - see-client, 
 - sse-server and 
 - sse-test-automation
@@ -44,6 +44,8 @@ This module automates client subscription for SSE connection, triggering message
 
 ## SSE Tests - Automation
 
+
+## Running SSE Automation Tests
 
 
 ## Conclusion
