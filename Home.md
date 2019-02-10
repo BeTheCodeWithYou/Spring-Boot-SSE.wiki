@@ -56,10 +56,10 @@ To test it, you will normally open browser, making a connection to SSE channel a
 To test with multiple clients, you might open multiple browsers and do the same tests.
 
 Challenges with this manual tests of SSE are:- 
-can you automate this test behaviour?
-can you assert that message received by the client is correct?
-can you integrate this test steps with any build tools?
-could be more ....
+- can you automate this test behaviour?
+- can you assert that message received by the client is correct?
+- can you integrate this test steps with any build tools?
+- could be more ....
 
 ```javascript
 
@@ -70,9 +70,9 @@ var source = new EventSource('<REST API URL>');
 ## SSE Tests - Automation
 
 This project does the following:
-Simulate your client ( UI/js or html ) behaviour with Java based libraries which then establish SSE connection to server.
-Triggers an event on the server.
-Assert if the client ( java based library with SSE connection ) has received message or not.
+- Simulate your client ( UI/js or html ) behaviour with Java based libraries which then establish SSE connection to server.
+- Triggers an event on the server.
+- Assert if the client ( java based library with SSE connection ) has received message or not.
 
 For simplicity, I have just added sse-client project code into sse-test-automation project, but you can always define dependencies of sse-client into sse-test-automation project as well.
 
