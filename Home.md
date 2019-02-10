@@ -45,7 +45,7 @@ This module automates three activities together
 * b) triggering message on the server, and 
 * c) asserting if the client has received the published events.
 
-This project is the key of part of this repository, because that's the whole purpose of creating this repository to talk about SSE automation testing.
+sse-test-automation project is the key of part of this repository, because that's the whole purpose of creating this repository to talk about SSE automation testing.
 
 ## SSE Tests - How it Works Manually
 
