@@ -8,6 +8,10 @@ This is a multi module gradle project which has below 3 modules. Explained detai
 - sse-server and 
 - sse-test-automation
 
+## In action
+
+![hello_gif](https://1.bp.blogspot.com/-y7matVxd_Nk/XGCPsfZhmII/AAAAAAAAAQo/5kMXIQgrZ4AZu0jB7MlFexRYvAS6W9V-QCLcBGAs/s400/running%2Bdemo.gif)
+
 ### project "sse-client"
 
 Establish a SSE connection to REST endpoint exposed by sse-server project.
@@ -150,8 +154,6 @@ EventSource Java library, [okhttp-eventsource](https://github.com/launchdarkly/o
 compile group: 'com.launchdarkly', name: 'okhttp-eventsource', version: '1.9.0'
 ```
 
-## Running SSE Automation Tests
 
 
 
-## Conclusion
