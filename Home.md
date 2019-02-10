@@ -15,7 +15,7 @@ This is a multi module gradle project which has below 3 modules. Explained detai
 ### project "sse-client"
 
 Establish a SSE connection to REST endpoint exposed by sse-server project.
-This is achieved with `EventSource` java object with the help of an open source lib [okhttp-eventsource].(https://github.com/launchdarkly/okhttp-eventsource#okhttp-eventsource)
+This is achieved with `EventSource` java object with the help of an open source lib [okhttp-eventsource](https://github.com/launchdarkly/okhttp-eventsource#okhttp-eventsource)
 
 This project has `ClientEventHandler` which overrides a `onMessage` method. When server push an event, onMessage method gets invoked and you can retrieve message here.
 
