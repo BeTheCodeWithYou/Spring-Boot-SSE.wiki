@@ -94,7 +94,7 @@ This project does the following:
 
 ```
 
-    **Step 2:-**    ZeroCode framework capability to directly call a java method from json steps
+    **Step 2:-**  ZeroCode framework capability to directly call a java method from json declarative type
 
 ```json
 
