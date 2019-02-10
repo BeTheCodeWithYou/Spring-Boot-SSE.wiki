@@ -151,6 +151,8 @@ For simplicity, I have just added sse-client project code into sse-test-automati
 
 EventSource Java library, [okhttp-eventsource](https://github.com/launchdarkly/okhttp-eventsource#okhttp-eventsource) is used as dependency
 ```gradle
+compile group: 'junit', name: 'junit', version:'4.12'
+compile group: 'org.jsmart', name: 'zerocode-rest-bdd', version:'1.2.11'
 compile group: 'com.launchdarkly', name: 'okhttp-eventsource', version: '1.9.0'
 ```
 
