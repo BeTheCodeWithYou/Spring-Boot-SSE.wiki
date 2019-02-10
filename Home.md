@@ -1,4 +1,4 @@
-Welcome to the Spring Boot Server Sent Event - Test Automation
+Welcome to the Spring Boot based "Server Sent Event - Test Automation"
 ===
 
 ## Overview
