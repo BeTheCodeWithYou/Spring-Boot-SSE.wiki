@@ -8,14 +8,14 @@ This is a multi module gradle project which has below 3 modules. Explained detai
 - sse-server and 
 - sse-test-automation
 
-#### sse-client
+### project "sse-client"
 
 Establish a SSE connection to REST endpoint exposed by sse-server project.
 This is achieved with `EventSource` java object with the help of an open source lib [okhttp-eventsource].(https://github.com/launchdarkly/okhttp-eventsource#okhttp-eventsource)
 
 This project has `ClientEventHandler` which overrides a `onMessage` method. When server push an event, onMessage method gets invoked and you can retrieve message here.
 
-#### sse-server
+### project "sse-server"
 This project exposes two rest end points. 
 
 `/subscribe` for allowing client to establish SSE connection.
@@ -37,13 +37,13 @@ This project exposes two rest end points.
     }
 
 ```
-#### sse-test-automation
+### project "sse-test-automation"
 
 This module automates three activities together
 
-a) client subscription for SSE connection, 
-b) triggering message on the server, and 
-c) asserting if the client has received the published events.
+* a) client subscription for SSE connection,
+* b) triggering message on the server, and 
+* c) asserting if the client has received the published events.
 
 This project is the key of part of this repository, because that's the whole purpose of creating this repository to talk about SSE automation testing.
 
@@ -56,10 +56,10 @@ To test it, you will normally open browser, making a connection to SSE channel a
 To test with multiple clients, you might open multiple browsers and do the same tests.
 
 Challenges with this manual tests of SSE are:- 
-- can you automate this test behaviour?
-- can you assert that message received by the client is correct?
-- can you integrate this test steps with any build tools?
-- could be more ....
+- can you automate this test behaviour? :confounded:
+- can you assert that message received by the client is correct? :flushed:
+- can you run this test steps with any build tools?  🏃 
+- could be more .... 
 
 ```javascript
 
@@ -71,6 +71,52 @@ var source = new EventSource('<REST API URL>');
 
 This project does the following:
 - Simulate your client ( UI/js or html ) behaviour with Java based libraries which then establish SSE connection to server.
+    
+    **Step 1:-**  Java client library of EventSource object to establish SSE connection.
+
+```java
+   public Map<String, String> subscribeClient(String uuid) throws InterruptedException {
+
+        EventHandler eventHandler = new ClientEventHandler();
+        String url = String.format("http://localhost:8080/subscribe");
+        EventSource.Builder builder = new EventSource.Builder(eventHandler, URI.create(url));
+        System.out.println("client establishing connection");
+        try (EventSource eventSource = builder.build()) {
+            eventSource.setReconnectionTimeMs(3000);
+            eventSource.start();
+
+            TimeUnit.SECONDS.sleep(5);
+        }
+
+        System.out.println("execution success");
+        return new HashMap() {{put("status", "success");}};
+    }
+
+```
+
+    **Step 2:-**    ZeroCode framework capability to directly call a java method from json steps
+
+```json
+
+{
+   "scenarioName": "client 1 making connection",
+   "steps": [
+       {
+         "name": "subscribe_client_1",
+         "url": "com.xp.sseclient.SseClient",
+         "operation": "subscribeClient",
+         "request": "",
+         "assertions": {
+         }
+      }
+
+   ]
+}
+
+```
+
+
+
 - Triggers an event on the server.
 - Assert if the client ( java based library with SSE connection ) has received message or not.
 
@@ -78,7 +124,13 @@ For simplicity, I have just added sse-client project code into sse-test-automati
 
 [ZeroCode TDD Framework](https://github.com/authorjapps) dependency is added to achieve this automation tests.
 
+EventSource Java library, [okhttp-eventsource](https://github.com/launchdarkly/okhttp-eventsource#okhttp-eventsource) is used as dependency
+```gradle
+compile group: 'com.launchdarkly', name: 'okhttp-eventsource', version: '1.9.0'
+```
+
 ## Running SSE Automation Tests
+
 
 
 ## Conclusion
