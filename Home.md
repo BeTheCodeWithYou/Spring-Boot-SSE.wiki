@@ -50,13 +50,16 @@ This project is the key of part of this repository, because that's the whole pur
 ## SSE Tests - How it Works Manually
 
 In your application code, you will have client code which will make use of browser supported EventSource object to establish SSE connection with server. 
+
 To test it, you will normally open browser, making a connection to SSE channel and then wait for the push notification to receive on the browser when an event is triggered on the server.
+
 To test with multiple clients, you might open multiple browsers and do the same tests.
 
-Challenge with this manual tests of SSE:- 
+Challenges with this manual tests of SSE are:- 
 can you automate this test behaviour?
 can you assert that message received by the client is correct?
 can you integrate this test steps with any build tools?
+could be more ....
 
 ```javascript
 
@@ -64,9 +67,16 @@ var source = new EventSource('<REST API URL>');
 
 ```
 
-
 ## SSE Tests - Automation
 
+This project does the following:
+Simulate your client ( UI/js or html ) behaviour with Java based libraries which then establish SSE connection to server.
+Triggers an event on the server.
+Assert if the client ( java based library with SSE connection ) has received message or not.
+
+For simplicity, I have just added sse-client project code into sse-test-automation project, but you can always define dependencies of sse-client into sse-test-automation project as well.
+
+[ZeroCode TDD Framework](https://github.com/authorjapps) dependency is added to achieve this automation tests.
 
 ## Running SSE Automation Tests
 
