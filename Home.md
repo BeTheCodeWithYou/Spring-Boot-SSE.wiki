@@ -2,7 +2,8 @@ Welcome to the Spring-Boot-SSE Test Automation
 ===
 
 ## Overview
-This is a multi module gradle project which has below 3 modules. 
+This is a multi module gradle project which has below 3 modules. Explained detail in further sections
+
 - see-client, 
 - sse-server and 
 - sse-test-automation
@@ -44,11 +45,18 @@ a) client subscription for SSE connection,
 b) triggering message on the server, and 
 c) asserting if the client has received the published events.
 
-This project is the key of part of this repository, because that's the whole purpose of sharing this learning of SSE automation testing.
+This project is the key of part of this repository, because that's the whole purpose of creating this repository to talk about SSE automation testing.
 
 ## SSE Tests - How it Works Manually
 
-In your application code, you will have client code which will make use of browser supported EventSource object to establish SSE connection with server
+In your application code, you will have client code which will make use of browser supported EventSource object to establish SSE connection with server. 
+To test it, you will normally open browser, making a connection to SSE channel and then wait for the push notification to receive on the browser when an event is triggered on the server.
+To test with multiple clients, you might open multiple browsers and do the same tests.
+
+Challenge with this manual tests of SSE:- 
+can you automate this test behaviour?
+can you assert that message received by the client is correct?
+can you integrate this test steps with any build tools?
 
 ```javascript
 
