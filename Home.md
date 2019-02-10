@@ -115,10 +115,31 @@ This project does the following:
 
 ```
 
-
-
 - Triggers an event on the server.
+
+  Refer [event_publish.json](https://github.com/BeTheCodeWithYou/Spring-Boot-SSE/blob/master/sse-test-automation/src/test/resources/event_publish.json)
+
 - Assert if the client ( java based library with SSE connection ) has received message or not.
+
+In the same file [event_publish.json](https://github.com/BeTheCodeWithYou/Spring-Boot-SSE/blob/master/sse-test-automation/src/test/resources/event_publish.json) with below steps
+
+```javascript
+     {
+         "name": "sleep",
+         "url": "com.xp.util.Delay",
+         "operation": "delay",
+         "request": 5,
+         "assertions": {}
+      },
+      {
+         "name": "asserting_client_received_event",
+         "url": "com.xp.sseclient.ClientEventHandler",
+         "operation": "validateAssertion",
+         "request": "",
+         "assertions": 2
+      }
+
+```
 
 For simplicity, I have just added sse-client project code into sse-test-automation project, but you can always define dependencies of sse-client into sse-test-automation project as well.
 
