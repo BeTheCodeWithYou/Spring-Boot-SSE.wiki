@@ -4,7 +4,7 @@ Welcome to the "Server Sent Event - Test Automation"
 ## Overview
 This is a multi module gradle project which has below 3 modules. Explained detail in further sections
 
-- see-client, 
+- sse-client, 
 - sse-server and 
 - sse-test-automation
 
